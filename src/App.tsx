@@ -35,7 +35,10 @@ export function App() {
   return (
     <div className="app-shell">
       <header className="top-bar">
-        <span className="app-name">Regional Block Companion</span>
+        <span className="app-brand">
+          <img src="./icon.svg" alt="" className="app-logo" width={20} height={20} />
+          <span className="app-name">bakuksblock</span>
+        </span>
         <span className="weight-readout mono-num">
           {weightKg ? `BB: ${weightKg} kg` : 'BB: —'}
         </span>

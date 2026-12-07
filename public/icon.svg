@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <!-- Monochrome Squircle Canvas -->
+  <rect width="512" height="512" rx="112" fill="#09090B" />
+
+  <!-- Linear Ultrasound Transducer Footprint (Top) -->
+  <rect x="176" y="76" width="160" height="24" rx="12" fill="#FFFFFF" />
+
+  <!-- Concentric Ultrasound Scan Arcs -->
+  <path
+    d="M156 146C184 166 219 178 256 178C293 178 328 166 356 146"
+    stroke="#52525B"
+    stroke-width="10"
+    stroke-linecap="round"
+  />
+  <path
+    d="M122 194C160 220 206 236 256 236C306 236 352 220 390 194"
+    stroke="#3F3F46"
+    stroke-width="10"
+    stroke-linecap="round"
+  />
+
+  <!-- Perineural Sheath / Stylized 'B' Nerve Target -->
+  <path
+    d="M210 224H274C307 224 330 243 330 272C330 293 317 310 297 317C322 325 338 345 338 372C338 405 312 428 274 428H210V224Z"
+    stroke="#FFFFFF"
+    stroke-width="22"
+    stroke-linejoin="round"
+  />
+
+  <!-- Nerve Fascicles inside upper & lower loops -->
+  <circle cx="266" cy="274" r="20" fill="#FFFFFF" />
+  <circle cx="270" cy="374" r="24" fill="#FFFFFF" />
+
+  <!-- In-Plane Needle Trajectory entering Perineural Space -->
+  <line
+    x1="428"
+    y1="196"
+    x2="314"
+    y2="310"
+    stroke="#E4E4E7"
+    stroke-width="14"
+    stroke-linecap="round"
+    stroke-dasharray="20 16"
+  />
+  <circle cx="304" cy="320" r="10" fill="#FFFFFF" />
+</svg>
