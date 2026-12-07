@@ -8,5 +8,5 @@ Progress tracker konsep *Tech Lead & Vibe Coding* yang sudah dipraktikkan langsu
 - [x] **Tahap 3A — Vertical Slice 1: Kalkulator Dosis Maksimal LA** (+ audit data dari buku teks `bukuanes`)
 - [x] **Tahap 3B — Vertical Slice 2: 5 Blok Regional Quick-Reference**
 - [x] **Tahap 3C — Vertical Slice 3: LAST Emergency Checklist + Sinkron BB**
-- [ ] **Tahap 3D — Anti-Panic Debugging** (membaca error terminal / browser DevTools Console & Network)
-- [ ] **Tahap 4 — Pre-Flight Security Audit & Deploy Production** (`tsc --noEmit`, `npm run build`, cek HP, deploy Netlify)
+- [x] **Tahap 3D — Anti-Panic Debugging** (membaca error terminal `rolldown` / Vite & pin versi stabil)
+- [ ] **Tahap 4 — Pre-Flight Security Audit & Deploy Production** (`oxlint` + `tsc --noEmit` + `npm run build` lulus; tinggal deploy Netlify)
