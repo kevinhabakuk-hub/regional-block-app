@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { BlockGuide } from './components/BlockGuide';
 import { DoseCalculator } from './components/DoseCalculator';
 
 type TabId = 'dose' | 'blocks' | 'last';
@@ -45,14 +46,7 @@ export function App() {
         {activeTab === 'dose' && (
           <DoseCalculator weightKg={weightKg} onWeightChange={setWeightKg} />
         )}
-        {activeTab === 'blocks' && (
-          <section className="panel">
-            <h1 className="page-title">5 Blok Regional Utama</h1>
-            <p className="page-subtitle">
-              Tahap 3B: Daftar Interscalene, Supraclavicular, Femoral, Adductor Canal, dan Popliteal Sciatic akan dibangun pada siklus berikutnya.
-            </p>
-          </section>
-        )}
+        {activeTab === 'blocks' && <BlockGuide />}
         {activeTab === 'last' && (
           <section className="panel">
             <h1 className="page-title">Checklist Darurat LAST</h1>
