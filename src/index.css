@@ -620,3 +620,145 @@ body {
   height: auto;
   display: block;
 }
+
+.atlas-viewer {
+  margin-bottom: 14px;
+  background: #0b0c0e;
+  border: 1px solid #26292e;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.atlas-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-bottom: 1px solid #26292e;
+  background: #141517;
+}
+
+.atlas-tab {
+  padding: 9px 10px;
+  background: transparent;
+  border: none;
+  border-right: 1px solid #26292e;
+  color: #9ca3af;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.atlas-tab:last-child {
+  border-right: none;
+}
+
+.atlas-tab.is-active {
+  background: #0b0c0e;
+  color: #ffffff;
+}
+
+.usg-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 100 / 72;
+  background: #000000;
+  overflow: hidden;
+}
+
+.usg-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.usg-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.usg-orient {
+  position: absolute;
+  top: 6px;
+  padding: 2px 6px;
+  background: rgba(11, 12, 14, 0.78);
+  color: #f3f4f6;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 700;
+  border-radius: 2px;
+}
+
+.usg-orient-left {
+  left: 6px;
+}
+
+.usg-orient-right {
+  right: 6px;
+}
+
+.overlay-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 8px 10px;
+  background: #141517;
+  border-top: 1px solid #26292e;
+}
+
+.layer-btn {
+  padding: 5px 8px;
+  font-size: 11px;
+  font-weight: 600;
+  border-radius: 3px;
+  border: 1px solid #374151;
+  background: #1f2937;
+  color: #9ca3af;
+  cursor: pointer;
+}
+
+.layer-btn.is-active {
+  background: #374151;
+  color: #ffffff;
+  border-color: #6b7280;
+}
+
+.layer-btn.is-nerve {
+  background: rgba(250, 204, 21, 0.16);
+  color: #facc15;
+  border-color: #facc15;
+}
+
+.layer-btn.is-needle {
+  background: rgba(52, 211, 153, 0.16);
+  color: #34d399;
+  border-color: #34d399;
+}
+
+.layer-btn.is-la {
+  background: rgba(56, 189, 248, 0.18);
+  color: #38bdf8;
+  border-color: #38bdf8;
+}
+
+.probe-stage {
+  margin: 0;
+  background: #0b0c0e;
+}
+
+.probe-img {
+  width: 100%;
+  max-height: 280px;
+  object-fit: cover;
+  display: block;
+}
+
+.probe-caption {
+  padding: 8px 10px;
+  font-size: 12px;
+  color: #d1d5db;
+  background: #141517;
+  border-top: 1px solid #26292e;
+}
