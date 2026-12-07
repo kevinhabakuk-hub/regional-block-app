@@ -28,10 +28,10 @@ function ProbeSchematic({ blockId }: BlockVisualsProps) {
           <path d="M108,22 L92,106" fill="none" stroke="#9ca3af" strokeWidth="1.2" strokeDasharray="3 2" />
           <text x="52" y="42" fontSize="9" fill="#5a5f66" fontFamily="monospace">SCM</text>
           {/* Linear Probe */}
-          <rect x="64" y="68" width="42" height="11" rx="2" fill="#0f766e" stroke="#141517" strokeWidth="1.2" transform="rotate(-10 85 73)" />
-          <circle cx="69" cy="75" r="2.2" fill="#ffffff" />
-          <text x="12" y="76" fontSize="9" fontWeight="700" fill="#0f766e" fontFamily="monospace">3–4 cm sup.</text>
-          <text x="12" y="88" fontSize="8.5" fill="#141517" fontFamily="monospace">Transverse</text>
+          <rect x="74" y="68" width="42" height="11" rx="2" fill="#0f766e" stroke="#141517" strokeWidth="1.2" transform="rotate(-10 95 73)" />
+          <circle cx="79" cy="75" r="2.2" fill="#ffffff" />
+          <text x="8" y="68" fontSize="8.5" fontWeight="700" fill="#0f766e" fontFamily="monospace">3–4 cm sup.</text>
+          <text x="8" y="80" fontSize="8" fill="#141517" fontFamily="monospace">Transverse</text>
         </svg>
       );
     case 'supraclavicular':
@@ -122,9 +122,9 @@ function ProbeSchematic({ blockId }: BlockVisualsProps) {
           {/* Probe 5-8 cm proximal to crease */}
           <rect x="108" y="56" width="44" height="11" rx="2" fill="#0f766e" stroke="#141517" strokeWidth="1.2" />
           <circle cx="113" cy="61.5" r="2.2" fill="#ffffff" />
-          <text x="10" y="52" fontSize="9" fontWeight="700" fill="#0f766e" fontFamily="monospace">5–8 cm Prox.</text>
-          <text x="10" y="64" fontSize="8.5" fill="#141517" fontFamily="monospace">Popliteal Fossa</text>
-          <text x="10" y="76" fontSize="8.5" fill="#5a5f66" fontFamily="monospace">(Prone/Lat/Sup)</text>
+          <text x="6" y="50" fontSize="8.5" fontWeight="700" fill="#0f766e" fontFamily="monospace">5–8 cm Prox.</text>
+          <text x="6" y="62" fontSize="8" fill="#141517" fontFamily="monospace">Popliteal Fossa</text>
+          <text x="6" y="74" fontSize="7.5" fill="#5a5f66" fontFamily="monospace">(Prone/Lat/Sup)</text>
         </svg>
       );
   }
@@ -156,12 +156,12 @@ function UltrasoundSchematic({ blockId }: BlockVisualsProps) {
           <circle cx="130" cy="64" r="8" fill="#0f172a" stroke="#facc15" strokeWidth="1.8" />
           <circle cx="130" cy="84" r="8" fill="#0f172a" stroke="#facc15" strokeWidth="1.8" />
           <circle cx="130" cy="104" r="8" fill="#0f172a" stroke="#facc15" strokeWidth="1.8" />
-          <text x="144" y="67" fontSize="8.5" fontWeight="700" fill="#facc15" fontFamily="monospace">C5</text>
-          <text x="144" y="87" fontSize="8.5" fontWeight="700" fill="#facc15" fontFamily="monospace">C6</text>
-          <text x="144" y="107" fontSize="8.5" fontWeight="700" fill="#facc15" fontFamily="monospace">C7</text>
+          <text x="105" y="67" fontSize="8.5" fontWeight="700" fill="#facc15" fontFamily="monospace">C5</text>
+          <text x="105" y="87" fontSize="8.5" fontWeight="700" fill="#facc15" fontFamily="monospace">C6</text>
+          <text x="105" y="107" fontSize="8.5" fontWeight="700" fill="#facc15" fontFamily="monospace">C7</text>
           {/* Needle path */}
-          <line x1="238" y1="34" x2="142" y2="80" stroke="#34d399" strokeWidth="1.8" strokeDasharray="4 2" />
-          <text x="192" y="28" fontSize="8.5" fill="#34d399" fontFamily="monospace">Needle</text>
+          <line x1="238" y1="40" x2="140" y2="76" stroke="#34d399" strokeWidth="1.8" strokeDasharray="4 2" />
+          <text x="196" y="34" fontSize="8.5" fill="#34d399" fontFamily="monospace">Needle</text>
         </svg>
       );
     case 'supraclavicular':
@@ -193,11 +193,11 @@ function UltrasoundSchematic({ blockId }: BlockVisualsProps) {
             <circle cx="148" cy="86" r="6" />
             <circle cx="134" cy="88" r="5.5" />
           </g>
-          <text x="166" y="70" fontSize="9" fontWeight="700" fill="#facc15" fontFamily="monospace">Plexus</text>
-          <text x="166" y="81" fontSize="8" fill="#fde047" fontFamily="monospace">(Corner Pocket)</text>
+          <text x="146" y="34" fontSize="9" fontWeight="700" fill="#facc15" fontFamily="monospace">Plexus</text>
+          <text x="146" y="45" fontSize="8" fill="#fde047" fontFamily="monospace">(Corner Pocket)</text>
           {/* Needle */}
-          <line x1="238" y1="54" x2="152" y2="92" stroke="#34d399" strokeWidth="1.8" strokeDasharray="4 2" />
-          <text x="198" y="48" fontSize="8.5" fill="#34d399" fontFamily="monospace">Needle</text>
+          <line x1="240" y1="68" x2="152" y2="95" stroke="#34d399" strokeWidth="1.8" strokeDasharray="4 2" />
+          <text x="200" y="62" fontSize="8.5" fill="#34d399" fontFamily="monospace">Needle</text>
         </svg>
       );
     case 'femoral':
@@ -224,10 +224,10 @@ function UltrasoundSchematic({ blockId }: BlockVisualsProps) {
           <text x="85" y="90" fontSize="10" fontWeight="700" fill="#f87171" fontFamily="monospace">FA</text>
           {/* Femoral Nerve (lateral to FA, beneath fascia iliaca) */}
           <polygon points="122,88 152,78 148,96" fill="#374151" stroke="#facc15" strokeWidth="1.8" />
-          <text x="158" y="88" fontSize="9.5" fontWeight="700" fill="#facc15" fontFamily="monospace">Femoral N.</text>
+          <text x="158" y="96" fontSize="9" fontWeight="700" fill="#facc15" fontFamily="monospace">Femoral N.</text>
           {/* Needle from lateral */}
-          <line x1="242" y1="62" x2="154" y2="86" stroke="#34d399" strokeWidth="1.8" strokeDasharray="4 2" />
-          <text x="200" y="56" fontSize="8.5" fill="#34d399" fontFamily="monospace">Needle</text>
+          <line x1="242" y1="56" x2="154" y2="80" stroke="#34d399" strokeWidth="1.8" strokeDasharray="4 2" />
+          <text x="200" y="50" fontSize="8.5" fill="#34d399" fontFamily="monospace">Needle</text>
         </svg>
       );
     case 'adductor-canal':
@@ -254,9 +254,9 @@ function UltrasoundSchematic({ blockId }: BlockVisualsProps) {
           <text x="137" y="116" fontSize="9" fontWeight="700" fill="#60a5fa" fontFamily="monospace">FV</text>
           {/* Saphenous nerve lateral to FA */}
           <circle cx="108" cy="78" r="6" fill="#374151" stroke="#facc15" strokeWidth="1.8" />
-          <text x="66" y="72" fontSize="8.5" fontWeight="700" fill="#facc15" fontFamily="monospace">Saph.N</text>
+          <text x="64" y="92" fontSize="8.5" fontWeight="700" fill="#facc15" fontFamily="monospace">Saph.N</text>
           {/* Needle */}
-          <line x1="18" y1="36" x2="102" y2="76" stroke="#34d399" strokeWidth="1.8" strokeDasharray="4 2" />
+          <line x1="18" y1="36" x2="100" y2="74" stroke="#34d399" strokeWidth="1.8" strokeDasharray="4 2" />
           <text x="14" y="26" fontSize="8.5" fill="#34d399" fontFamily="monospace">Needle</text>
         </svg>
       );
@@ -287,8 +287,8 @@ function UltrasoundSchematic({ blockId }: BlockVisualsProps) {
           <circle cx="128" cy="126" r="13" fill="#090a0c" stroke="#f87171" strokeWidth="2" />
           <text x="121" y="130" fontSize="9.5" fontWeight="700" fill="#f87171" fontFamily="monospace">PA</text>
           {/* Needle */}
-          <line x1="22" y1="88" x2="128" y2="64" stroke="#34d399" strokeWidth="1.8" strokeDasharray="4 2" />
-          <text x="14" y="102" fontSize="8.5" fill="#34d399" fontFamily="monospace">Needle</text>
+          <line x1="88" y1="22" x2="129" y2="62" stroke="#34d399" strokeWidth="1.8" strokeDasharray="4 2" />
+          <text x="48" y="20" fontSize="8.5" fill="#34d399" fontFamily="monospace">Needle</text>
         </svg>
       );
   }
