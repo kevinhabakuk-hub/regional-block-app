@@ -72,8 +72,15 @@ export const LOCAL_ANESTHETICS: LocalAnestheticAgent[] = [
 export const DOSE_CAVEAT =
   'Maximum safe dose depends on the patient, specific nerve block site, rate of injection, and comorbidities (use lean/ideal body weight in obesity).';
 
+export type RegionalBlockId =
+  | 'interscalene'
+  | 'supraclavicular'
+  | 'femoral'
+  | 'adductor-canal'
+  | 'popliteal-sciatic';
+
 export interface RegionalBlock {
-  id: string;
+  id: RegionalBlockId;
   name: string;
   region: 'Upper Extremity' | 'Lower Extremity';
   indications: string;

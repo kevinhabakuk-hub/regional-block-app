@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { REGIONAL_BLOCKS, type RegionalBlock } from '../data/clinicalData';
+import { BlockVisuals } from './BlockVisuals';
 
 type RegionFilter = 'All' | 'Upper Extremity' | 'Lower Extremity';
 
@@ -57,6 +58,8 @@ export function BlockGuide() {
           <h2 className="detail-title">{selectedBlock.name}</h2>
           <span className="detail-vol mono-num">Vol: {selectedBlock.typicalVolume}</span>
         </header>
+
+        <BlockVisuals blockId={selectedBlock.id} />
 
         <dl className="detail-dl">
           <div className="detail-row">
