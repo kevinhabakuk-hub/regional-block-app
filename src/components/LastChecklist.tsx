@@ -4,6 +4,7 @@ import {
   LAST_PROTOCOL_STEPS,
   LAST_RECOGNITION_SIGNS,
 } from '../data/clinicalData';
+import { calculateIntralipidBolusMl, parseStoredCheckedSteps } from '../lib/doseMath';
 
 interface LastChecklistProps {
   weightKg: number | null;
@@ -14,10 +15,7 @@ const CHECKED_STORAGE_KEY = 'rb_last_checked_steps';
 
 function loadCheckedSteps(): string[] {
   try {
-    const raw = localStorage.getItem(CHECKED_STORAGE_KEY);
-    if (!raw) return [];
-    const parsed: unknown = JSON.parse(raw);
-    return Array.isArray(parsed) ? parsed.filter((x): x is string => typeof x === 'string') : [];
+    return parseStoredCheckedSteps(localStorage.getItem(CHECKED_STORAGE_KEY));
   } catch {
     return [];
   }
@@ -44,8 +42,7 @@ export function LastChecklist({ weightKg, onGoToDose }: LastChecklistProps) {
     setCheckedIds([]);
   };
 
-  const isValidWeight = weightKg !== null && weightKg > 0 && weightKg <= 300;
-  const bolusMl = isValidWeight ? weightKg * 1.5 : null;
+  const bolusMl = weightKg !== null ? calculateIntralipidBolusMl(weightKg) : null;
 
   return (
     <section className="panel" aria-label="Checklist Darurat LAST">
@@ -61,7 +58,7 @@ export function LastChecklist({ weightKg, onGoToDose }: LastChecklistProps) {
             Ubah BB
           </button>
         </div>
-        {isValidWeight && bolusMl !== null ? (
+        {bolusMl !== null ? (
           <>
             <div className="lipid-value mono-num">{bolusMl.toFixed(1)} mL IV</div>
             <p className="formula-line mono-num">

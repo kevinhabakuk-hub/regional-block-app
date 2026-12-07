@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { DOSE_CAVEAT, LOCAL_ANESTHETICS } from '../data/clinicalData';
+import { calculateLaMaxDose, parseWeightInput } from '../lib/doseMath';
 
 interface DoseCalculatorProps {
   weightKg: number | null;
@@ -23,22 +24,14 @@ export function DoseCalculator({ weightKg, onWeightChange }: DoseCalculatorProps
   };
 
   const handleWeightInput = (raw: string) => {
-    if (raw.trim() === '') {
-      onWeightChange(null);
-      return;
-    }
-    const parsed = Number(raw);
-    if (Number.isNaN(parsed) || parsed <= 0 || parsed > 300) {
-      onWeightChange(null);
-      return;
-    }
-    onWeightChange(parsed);
+    onWeightChange(parseWeightInput(raw));
   };
 
   const mgPerMl = selectedConc * 10; // 1% = 10 mg/mL
-  const isValidWeight = weightKg !== null && weightKg > 0 && weightKg <= 300;
-  const maxDoseMg = isValidWeight ? weightKg * selectedAgent.maxDoseMgPerKg : null;
-  const maxVolumeMl = maxDoseMg !== null ? maxDoseMg / mgPerMl : null;
+  const calc =
+    weightKg !== null
+      ? calculateLaMaxDose(weightKg, selectedAgent.maxDoseMgPerKg, selectedConc)
+      : null;
 
   return (
     <section className="panel" aria-label="Kalkulator Dosis Maksimal Anestesi Lokal">
@@ -108,20 +101,20 @@ export function DoseCalculator({ weightKg, onWeightChange }: DoseCalculatorProps
       </div>
 
       <div className="result-box" aria-live="polite">
-        {isValidWeight && maxDoseMg !== null && maxVolumeMl !== null ? (
+        {calc !== null ? (
           <>
             <div className="result-row">
               <div className="result-cell">
                 <span className="result-label">Batas Dosis Maksimal</span>
-                <span className="result-value mono-num">{maxDoseMg.toFixed(1)} mg</span>
+                <span className="result-value mono-num">{calc.maxDoseMg.toFixed(1)} mg</span>
               </div>
               <div className="result-cell">
                 <span className="result-label">Volume Maksimal ({selectedConc}%)</span>
-                <span className="result-value mono-num accent-text">{maxVolumeMl.toFixed(1)} mL</span>
+                <span className="result-value mono-num accent-text">{calc.maxVolumeMl.toFixed(1)} mL</span>
               </div>
             </div>
             <p className="formula-line mono-num">
-              {weightKg} kg × {selectedAgent.maxDoseMgPerKg} mg/kg = {maxDoseMg.toFixed(1)} mg ÷ {mgPerMl} mg/mL = {maxVolumeMl.toFixed(1)} mL
+              {weightKg} kg × {selectedAgent.maxDoseMgPerKg} mg/kg = {calc.maxDoseMg.toFixed(1)} mg ÷ {calc.mgPerMl} mg/mL = {calc.maxVolumeMl.toFixed(1)} mL
             </p>
           </>
         ) : (

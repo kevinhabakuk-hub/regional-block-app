@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { BlockGuide } from './components/BlockGuide';
 import { DoseCalculator } from './components/DoseCalculator';
 import { LastChecklist } from './components/LastChecklist';
+import { parseStoredWeight } from './lib/doseMath';
 
 type TabId = 'dose' | 'blocks' | 'last';
 
@@ -9,10 +10,7 @@ const WEIGHT_STORAGE_KEY = 'rb_patient_weight_kg';
 
 function loadStoredWeight(): number | null {
   try {
-    const raw = localStorage.getItem(WEIGHT_STORAGE_KEY);
-    if (!raw) return 60;
-    const parsed = Number(raw);
-    return Number.isFinite(parsed) && parsed > 0 && parsed <= 300 ? parsed : 60;
+    return parseStoredWeight(localStorage.getItem(WEIGHT_STORAGE_KEY));
   } catch {
     return 60;
   }
