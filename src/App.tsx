@@ -1,122 +1,93 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import { useEffect, useState } from 'react';
+import { DoseCalculator } from './components/DoseCalculator';
 
-function App() {
-  const [count, setCount] = useState(0)
+type TabId = 'dose' | 'blocks' | 'last';
 
-  return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.tsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+const WEIGHT_STORAGE_KEY = 'rb_patient_weight_kg';
 
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+function loadStoredWeight(): number | null {
+  try {
+    const raw = localStorage.getItem(WEIGHT_STORAGE_KEY);
+    if (!raw) return 60;
+    const parsed = Number(raw);
+    return Number.isFinite(parsed) && parsed > 0 && parsed <= 300 ? parsed : 60;
+  } catch {
+    return 60;
+  }
 }
 
-export default App
+export function App() {
+  const [activeTab, setActiveTab] = useState<TabId>('dose');
+  const [weightKg, setWeightKg] = useState<number | null>(loadStoredWeight);
+
+  useEffect(() => {
+    try {
+      if (weightKg === null) {
+        localStorage.removeItem(WEIGHT_STORAGE_KEY);
+      } else {
+        localStorage.setItem(WEIGHT_STORAGE_KEY, String(weightKg));
+      }
+    } catch {
+      // Ignore storage quota / private mode errors
+    }
+  }, [weightKg]);
+
+  return (
+    <div className="app-shell">
+      <header className="top-bar">
+        <span className="app-name">Regional Block Companion</span>
+        <span className="weight-readout mono-num">
+          {weightKg ? `BB: ${weightKg} kg` : 'BB: —'}
+        </span>
+      </header>
+
+      <main className="main-content">
+        {activeTab === 'dose' && (
+          <DoseCalculator weightKg={weightKg} onWeightChange={setWeightKg} />
+        )}
+        {activeTab === 'blocks' && (
+          <section className="panel">
+            <h1 className="page-title">5 Blok Regional Utama</h1>
+            <p className="page-subtitle">
+              Tahap 3B: Daftar Interscalene, Supraclavicular, Femoral, Adductor Canal, dan Popliteal Sciatic akan dibangun pada siklus berikutnya.
+            </p>
+          </section>
+        )}
+        {activeTab === 'last' && (
+          <section className="panel">
+            <h1 className="page-title">Checklist Darurat LAST</h1>
+            <p className="page-subtitle">
+              Tahap 3C: Protokol LAST dan kalkulator Intralipid 20% berbasis BB ({weightKg ?? '—'} kg) akan dibangun pada siklus berikutnya.
+            </p>
+          </section>
+        )}
+      </main>
+
+      <nav className="bottom-nav" aria-label="Navigasi Utama">
+        <button
+          type="button"
+          className={`nav-btn ${activeTab === 'dose' ? 'is-active' : ''}`}
+          onClick={() => setActiveTab('dose')}
+        >
+          Dosis
+        </button>
+        <button
+          type="button"
+          className={`nav-btn ${activeTab === 'blocks' ? 'is-active' : ''}`}
+          onClick={() => setActiveTab('blocks')}
+        >
+          Blok (5)
+        </button>
+        <button
+          type="button"
+          className={`nav-btn ${activeTab === 'last' ? 'is-active' : ''}`}
+          onClick={() => setActiveTab('last')}
+        >
+          LAST
+        </button>
+      </nav>
+    </div>
+  );
+}
+
+export default App;
