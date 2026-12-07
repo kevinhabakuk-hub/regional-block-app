@@ -293,7 +293,18 @@ body {
   border-radius: 10px;
 }
 
+.filter-scroll {
+  overflow-x: auto;
+  margin-bottom: 10px;
+  scrollbar-width: none;
+}
+
+.filter-scroll::-webkit-scrollbar {
+  display: none;
+}
+
 .filter-btn {
+  flex-shrink: 0;
   padding: 5px 10px;
   font-size: 12px;
   font-weight: 600;
@@ -466,6 +477,9 @@ body {
 }
 
 .layer-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
   padding: 5px 9px;
   font-size: 11px;
   font-weight: 600;
@@ -474,6 +488,13 @@ body {
   background: #23272e;
   color: #9ca3af;
   cursor: pointer;
+}
+
+.layer-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  display: inline-block;
 }
 
 .layer-btn.is-active {

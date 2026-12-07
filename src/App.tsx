@@ -67,7 +67,7 @@ export function App() {
           className={`nav-btn ${activeTab === 'blocks' ? 'is-active' : ''}`}
           onClick={() => setActiveTab('blocks')}
         >
-          Blok (10)
+          Blok (20)
         </button>
         <button
           type="button"

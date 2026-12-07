@@ -80,14 +80,24 @@ export type RegionalBlockId =
   | 'femoral'
   | 'fascia-iliaca'
   | 'adductor-canal'
+  | 'obturator'
+  | 'lfcn'
   | 'sciatic-anterior'
   | 'popliteal-sciatic'
-  | 'pecs-ii';
+  | 'ankle-block'
+  | 'pecs-ii'
+  | 'serratus-plane'
+  | 'tap-block'
+  | 'rectus-sheath'
+  | 'quadratus-lumborum'
+  | 'paravertebral'
+  | 'spinal'
+  | 'epidural';
 
 export interface RegionalBlock {
   id: RegionalBlockId;
   name: string;
-  region: 'Upper Extremity' | 'Lower Extremity' | 'Truncal';
+  region: 'Upper Extremity' | 'Lower Extremity' | 'Truncal' | 'Neuraxial';
   indications: string;
   position: string;
   probeAndLandmarks: string;
@@ -260,6 +270,165 @@ export const REGIONAL_BLOCKS: RegionalBlock[] = [
       'Transient long thoracic nerve weakness',
     ],
     citation: "Hadzic's Textbook of Regional Anesthesia, 2nd Ed, Ch. 35, pp. 650–658",
+  },
+  {
+    id: 'serratus-plane',
+    name: 'Serratus Anterior Plane (SAP)',
+    region: 'Truncal',
+    indications: 'Lateral thoracic wall analgesia: rib fractures, VATS, thoracotomy, breast surgery (T2–T9).',
+    position: 'Supine or lateral decubitus, arm abducted.',
+    probeAndLandmarks:
+      'Linear probe midaxillary line over 4th–5th rib. Identify latissimus dorsi (superficial) and serratus anterior (deep) above ribs & pleura; inject superficial or deep to serratus anterior.',
+    typicalVolume: '20–30 mL (dilute)',
+    redFlags: [
+      'Pneumothorax — always keep rib & pleura in view',
+      'Thoracodorsal artery puncture',
+      'High-volume LAST risk when performed bilaterally',
+    ],
+    citation: "Hadzic's Textbook of Regional Anesthesia, 2nd Ed, Ch. 35, pp. 655–658",
+  },
+  {
+    id: 'tap-block',
+    name: 'Transversus Abdominis Plane (TAP)',
+    region: 'Truncal',
+    indications: 'Lower abdominal wall somatic analgesia: Cesarean delivery, appendectomy, hysterectomy, colectomy (T10–T12/L1).',
+    position: 'Supine.',
+    probeAndLandmarks:
+      'Linear probe transverse at midaxillary line between costal margin and iliac crest. Identify 3 muscle layers: external oblique, internal oblique, transversus abdominis; target fascial plane between IO and TA.',
+    typicalVolume: '15–20 mL per side',
+    redFlags: [
+      'Peritoneal / bowel puncture — track needle tip through IO fascial pop',
+      'High-volume LAST risk in bilateral blocks (calculate total mg/kg)',
+      'Somatic analgesia only (no visceral pain coverage)',
+    ],
+    citation: "Hadzic's Textbook of Regional Anesthesia, 2nd Ed, Ch. 34, pp. 642–649",
+  },
+  {
+    id: 'rectus-sheath',
+    name: 'Rectus Sheath Block',
+    region: 'Truncal',
+    indications: 'Midline abdominal incisions, umbilical & epigastric hernia repair.',
+    position: 'Supine.',
+    probeAndLandmarks:
+      'Linear probe transverse just lateral to umbilicus over rectus abdominis muscle. Identify hyperechoic posterior rectus sheath above peritoneum; target plane between rectus muscle and posterior rectus sheath.',
+    typicalVolume: '10–15 mL per side',
+    redFlags: [
+      'Inferior epigastric artery puncture (use Color Doppler)',
+      'Peritoneal / bowel puncture if posterior sheath is breached',
+      'Bilateral dose accumulation — verify total mg/kg',
+    ],
+    citation: "Hadzic's Textbook of Regional Anesthesia, 2nd Ed, Ch. 34, pp. 642–645",
+  },
+  {
+    id: 'quadratus-lumborum',
+    name: 'Quadratus Lumborum (QL)',
+    region: 'Truncal',
+    indications: 'Abdominal, renal, colorectal, Cesarean, and hip analgesia (somatic + visceral T4–L1).',
+    position: 'Lateral or supine with lateral tilt.',
+    probeAndLandmarks:
+      'Curvilinear probe transverse above iliac crest at posterior axillary line ("Shamrock" sign). Identify QL muscle, psoas major, erector spinae, and L4 transverse process; target fascial plane around QL.',
+    typicalVolume: '20–30 mL per side',
+    redFlags: [
+      'Lumbar plexus spread causing lower extremity weakness',
+      'Retroperitoneal hematoma / renal injury if needle advances too deep',
+      'High-volume LAST risk in bilateral blocks',
+    ],
+    citation: "Hadzic's Textbook of Regional Anesthesia, 2nd Ed, Ch. 34, pp. 642–649",
+  },
+  {
+    id: 'paravertebral',
+    name: 'Thoracic Paravertebral (TPVB)',
+    region: 'Truncal',
+    indications: 'Unilateral thoracic surgery, thoracotomy, rib fractures, mastectomy.',
+    position: 'Sitting, prone, or lateral decubitus.',
+    probeAndLandmarks:
+      'Linear/curvilinear probe parasagittal or transverse 2.5 cm lateral to spinous process. Identify transverse process, superior costotransverse ligament (SCTL), and hyperechoic pleura; target wedge-shaped paravertebral space.',
+    typicalVolume: '15–20 mL (or 3–5 mL/level)',
+    redFlags: [
+      'Pneumothorax — pleura lies immediately anterior to paravertebral space',
+      'Epidural / intrathecal spread (total spinal risk)',
+      'Hypotension from unilateral sympathetic block',
+    ],
+    citation: "Hadzic's Textbook of Regional Anesthesia, 2nd Ed, Ch. 38–39 & 81A",
+  },
+  {
+    id: 'obturator',
+    name: 'Obturator Nerve Block',
+    region: 'Lower Extremity',
+    indications: 'TURBT (prevent adductor jerk), medial thigh/knee analgesia (combined with femoral/sciatic).',
+    position: 'Supine, thigh slightly abducted and externally rotated.',
+    probeAndLandmarks:
+      'Linear probe transverse at femoral crease medial to femoral vein. Identify pectineus, adductor longus (ALM), adductor brevis (ABM), and adductor magnus (AMM); target anterior branch (ALM/ABM) & posterior branch (ABM/AMM).',
+    typicalVolume: '5–10 mL per branch',
+    redFlags: [
+      'Obturator vessel puncture / hematoma',
+      'Incomplete adductor jerk suppression if posterior branch missed',
+      'Pelvic/bladder injury if needle angled too cephalad',
+    ],
+    citation: "Hadzic's Textbook of Regional Anesthesia, 2nd Ed, Ch. 33D, pp. 610–614",
+  },
+  {
+    id: 'lfcn',
+    name: 'Lateral Femoral Cutaneous (LFCN)',
+    region: 'Lower Extremity',
+    indications: 'Lateral thigh skin graft harvesting, hip surgery analgesia, meralgia paresthetica.',
+    position: 'Supine.',
+    probeAndLandmarks:
+      'Linear probe transverse inferior and medial to ASIS. Identify "fat-filled" tunnel between sartorius (medial) and tensor fasciae latae (lateral) muscles (depth 0.5–1.0 cm).',
+    typicalVolume: '5 mL',
+    redFlags: [
+      'Inadvertent femoral nerve block if injected too medially',
+      'Intravascular injection (superficial circumflex iliac vessels)',
+    ],
+    citation: "Hadzic's Textbook of Regional Anesthesia, 2nd Ed, Ch. 33C, pp. 607–609",
+  },
+  {
+    id: 'ankle-block',
+    name: 'Ankle Block (5 Nerves)',
+    region: 'Lower Extremity',
+    indications: 'Forefoot, midfoot, and toe surgery (bunionectomy, toe amputation, debridement).',
+    position: 'Supine, foot elevated or resting on support.',
+    probeAndLandmarks:
+      'Linear probe around ankle: Tibial N. posterior to posterior tibial artery (medial malleolus); Deep Peroneal N. next to anterior tibial artery (ATA) above tibia; Superficial Peroneal, Sural & Saphenous subcutaneously.',
+    typicalVolume: '3–5 mL per nerve',
+    redFlags: [
+      'Avoid epinephrine in digital/distal ankle blocks (vasospasm)',
+      'High-pressure compartment/sheath injection near tibial artery',
+      'Vascular puncture (ATA / PTA)',
+    ],
+    citation: "Hadzic's Textbook of Regional Anesthesia, 2nd Ed, Ch. 33H, pp. 636–641",
+  },
+  {
+    id: 'spinal',
+    name: 'Spinal (Subarachnoid Block)',
+    region: 'Neuraxial',
+    indications: 'Cesarean delivery, urology (TURP), lower abdominal, hip, and lower limb orthopedic surgery.',
+    position: 'Sitting or lateral decubitus, lumbar spine flexed.',
+    probeAndLandmarks:
+      'Curvilinear probe paramedian sagittal oblique at L3–L4 / L4–L5. Identify "sawtooth" laminae and acoustic window to posterior complex (ligamentum flavum + dura) and anterior complex (vertebral body).',
+    typicalVolume: '1.5–3.5 mL (hyperbaric/isobaric)',
+    redFlags: [
+      'High / total spinal anesthesia — monitor sensory level & hemodynamics immediately',
+      'Severe hypotension & bradycardia (sympathectomy) — prepare vasopressor',
+      'Epidural hematoma — strictly check anticoagulation / platelet thresholds',
+    ],
+    citation: "Hadzic's Textbook of Regional Anesthesia, 2nd Ed, Ch. 40, pp. 768–785; Morgan & Mikhail, 6th Ed, Ch. 45",
+  },
+  {
+    id: 'epidural',
+    name: 'Lumbar / Thoracic Epidural',
+    region: 'Neuraxial',
+    indications: 'Labor analgesia, major open abdominal/thoracic surgery, vascular & lower limb surgery.',
+    position: 'Sitting or lateral decubitus, spine flexed.',
+    probeAndLandmarks:
+      'Curvilinear probe paramedian sagittal oblique + transverse midline to mark interspace, midline, and skin-to-ligamentum flavum depth before Tuohy loss-of-resistance.',
+    typicalVolume: '3 mL test dose; 5–15 mL bolus',
+    redFlags: [
+      'Unrecognized intrathecal placement — always give epinephrine test dose & aspirate',
+      'Epidural hematoma / abscess — strict asepsis & anticoagulation timing',
+      'Post-dural puncture headache (PDPH) if wet tap occurs',
+    ],
+    citation: "Hadzic's Textbook of Regional Anesthesia, 2nd Ed, Ch. 40, pp. 768–785; Morgan & Mikhail, 6th Ed, Ch. 45",
   },
 ];
 
