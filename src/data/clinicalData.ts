@@ -75,14 +75,19 @@ export const DOSE_CAVEAT =
 export type RegionalBlockId =
   | 'interscalene'
   | 'supraclavicular'
+  | 'infraclavicular'
+  | 'axillary'
   | 'femoral'
+  | 'fascia-iliaca'
   | 'adductor-canal'
-  | 'popliteal-sciatic';
+  | 'sciatic-anterior'
+  | 'popliteal-sciatic'
+  | 'pecs-ii';
 
 export interface RegionalBlock {
   id: RegionalBlockId;
   name: string;
-  region: 'Upper Extremity' | 'Lower Extremity';
+  region: 'Upper Extremity' | 'Lower Extremity' | 'Truncal';
   indications: string;
   position: string;
   probeAndLandmarks: string;
@@ -129,6 +134,38 @@ export const REGIONAL_BLOCKS: RegionalBlock[] = [
     citation: "Hadzic's Textbook of Regional Anesthesia, 2nd Ed, Ch. 32C, pp. 568–574",
   },
   {
+    id: 'infraclavicular',
+    name: 'Infraclavicular Brachial Plexus',
+    region: 'Upper Extremity',
+    indications: 'Arm, elbow, forearm, and hand surgery; preferred site for continuous perineural catheter.',
+    position: 'Supine, head turned slightly away, arm adducted or abducted 90°.',
+    probeAndLandmarks:
+      'Linear/curvilinear probe parasagittal just medial to coracoid process, inferior to clavicle. Identify axillary artery deep to pectoralis major & minor; target lateral (9 o’clock), posterior (7 o’clock), and medial (5 o’clock) cords.',
+    typicalVolume: '20–30 mL',
+    redFlags: [
+      'Axillary artery/vein puncture & hematoma (excessive probe pressure compresses vein)',
+      'Pneumothorax — lower risk than supraclavicular, keep needle tip visible',
+      'Intravascular injection / LAST',
+    ],
+    citation: "Hadzic's Textbook of Regional Anesthesia, 2nd Ed, Ch. 32D, pp. 574–579",
+  },
+  {
+    id: 'axillary',
+    name: 'Axillary Brachial Plexus',
+    region: 'Upper Extremity',
+    indications: 'Elbow, forearm, wrist, and hand surgery (high safety profile, no pneumothorax risk).',
+    position: 'Supine, arm abducted 90° and externally rotated, elbow flexed.',
+    probeAndLandmarks:
+      'Linear probe short-axis on medial proximal arm just distal to pectoralis major insertion. Locate superficial axillary artery (1–3 cm deep) surrounded by median, ulnar, and radial nerves; musculocutaneous nerve inside coracobrachialis.',
+    typicalVolume: '15–20 mL',
+    redFlags: [
+      'Excessive transducer pressure collapses axillary veins — risk of unrecognized IV injection',
+      'Sparing of lateral forearm if musculocutaneous nerve is missed',
+      'Axillary artery puncture / hematoma',
+    ],
+    citation: "Hadzic's Textbook of Regional Anesthesia, 2nd Ed, Ch. 32E, pp. 580–585",
+  },
+  {
     id: 'femoral',
     name: 'Femoral Nerve Block',
     region: 'Lower Extremity',
@@ -143,6 +180,22 @@ export const REGIONAL_BLOCKS: RegionalBlock[] = [
       'Intravascular injection / LAST',
     ],
     citation: "Hadzic's Textbook of Regional Anesthesia, 2nd Ed, Ch. 33A, pp. 595–601",
+  },
+  {
+    id: 'fascia-iliaca',
+    name: 'Fascia Iliaca Compartment',
+    region: 'Lower Extremity',
+    indications: 'Hip fracture analgesia, anterior thigh, and knee procedures.',
+    position: 'Supine, leg neutral or slightly abducted.',
+    probeAndLandmarks:
+      'Linear probe transverse near femoral crease, lateral to femoral artery. Identify iliacus muscle beneath hyperechoic fascia iliaca and sartorius laterally; aim for medial–lateral spread beneath fascia iliaca.',
+    typicalVolume: '20–40 mL (dilute)',
+    redFlags: [
+      'Quadriceps weakness & fall risk',
+      'High-volume LAST risk — strictly verify max mg/kg dose first',
+      'Femoral artery puncture if needle advances too medially',
+    ],
+    citation: "Hadzic's Textbook of Regional Anesthesia, 2nd Ed, Ch. 33B, pp. 602–606",
   },
   {
     id: 'adductor-canal',
@@ -161,6 +214,22 @@ export const REGIONAL_BLOCKS: RegionalBlock[] = [
     citation: "Hadzic's Textbook of Regional Anesthesia, 2nd Ed, Ch. 33E, pp. 615–619",
   },
   {
+    id: 'sciatic-anterior',
+    name: 'Sciatic Nerve (Anterior)',
+    region: 'Lower Extremity',
+    indications: 'Foot/ankle surgery, below-knee amputation, posterior knee analgesia (supine-friendly).',
+    position: 'Supine, thigh slightly externally rotated.',
+    probeAndLandmarks:
+      'Curvilinear probe transverse on proximal anteromedial thigh. Identify femur shadow and femoral artery; sciatic nerve appears as a flat hyperechoic oval posterior-medial to lesser trochanter, deep to adductor magnus.',
+    typicalVolume: '15–20 mL',
+    redFlags: [
+      'Deep block — steep needle angle requires echogenic needle & careful tip tracking',
+      'Femoral / profunda femoris vessel injury along trajectory',
+      'Prolonged motor block / foot drop',
+    ],
+    citation: "Hadzic's Textbook of Regional Anesthesia, 2nd Ed, Ch. 33F, pp. 620–627",
+  },
+  {
     id: 'popliteal-sciatic',
     name: 'Popliteal Sciatic Block',
     region: 'Lower Extremity',
@@ -175,6 +244,22 @@ export const REGIONAL_BLOCKS: RegionalBlock[] = [
       'Prolonged motor block / foot drop',
     ],
     citation: "Hadzic's Textbook of Regional Anesthesia, 2nd Ed, Ch. 33G, pp. 628–635",
+  },
+  {
+    id: 'pecs-ii',
+    name: 'PECS II (Pectoral Nerve)',
+    region: 'Truncal',
+    indications: 'Breast surgery (mastectomy, lumpectomy, axillary clearance) & anterior chest wall analgesia.',
+    position: 'Supine, ipsilateral arm abducted 90°.',
+    probeAndLandmarks:
+      'Linear probe oblique below lateral third of clavicle (3rd–4th rib). Identify pectoralis major (PM), pectoralis minor (pm), and serratus anterior (SA). Inject between PM/pm (Pecs I) and pm/SA (Pecs II).',
+    typicalVolume: '10 + 20 mL',
+    redFlags: [
+      'Pneumothorax — always identify rib & pleura deep to serratus anterior',
+      'Thoracoacromial artery / cephalic vein puncture',
+      'Transient long thoracic nerve weakness',
+    ],
+    citation: "Hadzic's Textbook of Regional Anesthesia, 2nd Ed, Ch. 35, pp. 650–658",
   },
 ];
 

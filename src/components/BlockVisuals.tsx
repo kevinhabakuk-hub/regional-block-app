@@ -50,6 +50,40 @@ const OVERLAY_BY_BLOCK: Record<RegionalBlockId, OverlayConfig> = {
       { x: 82, y: 76, label: 'Pleura', color: '#fb7185' },
     ],
   },
+  infraclavicular: {
+    orientLeft: 'Cephalad',
+    orientRight: 'Caudad',
+    probeCaption: 'Transducer parasagittal medial prosesus korakoid, inferior klavikula.',
+    needle: { x1: 6, y1: 16, x2: 46, y2: 58 },
+    laSpread: { cx: 48, cy: 52, rx: 14, ry: 12 },
+    nerves: [
+      { cx: 36, cy: 48, r: 4.5, label: 'Lat. Cord', lx: 12, ly: 48 },
+      { cx: 46, cy: 61, r: 4.5, label: 'Post. Cord', lx: 22, ly: 69 },
+      { cx: 56, cy: 53, r: 4.5, label: 'Med. Cord', lx: 63, ly: 55 },
+    ],
+    landmarks: [
+      { x: 48, y: 49, label: 'AA', color: '#f87171' },
+      { x: 52, y: 22, label: 'Pec. Major', color: '#e5e7eb' },
+      { x: 52, y: 36, label: 'Pec. Minor', color: '#e5e7eb' },
+    ],
+  },
+  axillary: {
+    orientLeft: 'Lateral',
+    orientRight: 'Medial',
+    probeCaption: 'Transducer short-axis di aspek medial lengan atas proksimal (tekanan ringan).',
+    needle: { x1: 6, y1: 18, x2: 46, y2: 42 },
+    laSpread: { cx: 49, cy: 40, rx: 16, ry: 14 },
+    nerves: [
+      { cx: 42, cy: 28, r: 4.5, label: 'Median', lx: 24, ly: 24 },
+      { cx: 58, cy: 32, r: 4.5, label: 'Ulnar', lx: 65, ly: 32 },
+      { cx: 56, cy: 47, r: 4.5, label: 'Radial', lx: 63, ly: 49 },
+      { cx: 28, cy: 46, r: 4.5, label: 'MC N.', lx: 12, ly: 54 },
+    ],
+    landmarks: [
+      { x: 46, y: 39, label: 'AA', color: '#f87171' },
+      { x: 18, y: 28, label: 'Coracobrach.', color: '#e5e7eb' },
+    ],
+  },
   femoral: {
     orientLeft: 'Lateral',
     orientRight: 'Medial',
@@ -63,6 +97,21 @@ const OVERLAY_BY_BLOCK: Record<RegionalBlockId, OverlayConfig> = {
       { x: 68, y: 32, label: 'FA', color: '#f87171' },
       { x: 18, y: 20, label: 'Fascia Iliaca', color: '#e5e7eb' },
       { x: 66, y: 76, label: 'Iliopsoas', color: '#e5e7eb' },
+    ],
+  },
+  'fascia-iliaca': {
+    orientLeft: 'Lateral',
+    orientRight: 'Medial',
+    probeCaption: 'Transducer transversal di lipat paha lateral dari arteri femoralis.',
+    needle: { x1: 6, y1: 16, x2: 48, y2: 34 },
+    laSpread: { cx: 48, cy: 34, rx: 18, ry: 6 },
+    nerves: [
+      { cx: 52, cy: 35, r: 5.5, label: 'Sub-Fascia Iliaca', lx: 28, ly: 48 },
+    ],
+    landmarks: [
+      { x: 24, y: 24, label: 'Fascia Iliaca', color: '#e5e7eb' },
+      { x: 48, y: 60, label: 'Iliacus', color: '#e5e7eb' },
+      { x: 82, y: 34, label: 'FA', color: '#f87171' },
     ],
   },
   'adductor-canal': {
@@ -80,6 +129,20 @@ const OVERLAY_BY_BLOCK: Record<RegionalBlockId, OverlayConfig> = {
       { x: 50, y: 18, label: 'Sartorius', color: '#e5e7eb' },
     ],
   },
+  'sciatic-anterior': {
+    orientLeft: 'Lateral',
+    orientRight: 'Medial',
+    probeCaption: 'Transducer curvilinear di paha anteromedial proksimal (pendekatan supine).',
+    needle: { x1: 68, y1: 10, x2: 56, y2: 54 },
+    laSpread: { cx: 52, cy: 56, rx: 13, ry: 8 },
+    nerves: [
+      { cx: 52, cy: 56, r: 6, label: 'Sciatic N.', lx: 22, ly: 62 },
+    ],
+    landmarks: [
+      { x: 18, y: 42, label: 'Femur', color: '#e5e7eb' },
+      { x: 54, y: 32, label: 'Adductor M.', color: '#e5e7eb' },
+    ],
+  },
   'popliteal-sciatic': {
     orientLeft: 'Lateral',
     orientRight: 'Medial',
@@ -93,6 +156,21 @@ const OVERLAY_BY_BLOCK: Record<RegionalBlockId, OverlayConfig> = {
       { x: 52, y: 58, label: 'PA / PV', color: '#f87171' },
       { x: 18, y: 42, label: 'BFM', color: '#e5e7eb' },
       { x: 82, y: 42, label: 'SM/ST', color: '#e5e7eb' },
+    ],
+  },
+  'pecs-ii': {
+    orientLeft: 'Medial',
+    orientRight: 'Lateral',
+    probeCaption: 'Transducer oblik di bawah klavikula sepertiga lateral (iga 3–4).',
+    needle: { x1: 6, y1: 18, x2: 66, y2: 46 },
+    laSpread: { cx: 66, cy: 46, rx: 16, ry: 7 },
+    nerves: [
+      { cx: 66, cy: 46, r: 5.5, label: 'Pecs I/II Plane', lx: 46, ly: 58 },
+    ],
+    landmarks: [
+      { x: 64, y: 20, label: 'Pec. Major', color: '#e5e7eb' },
+      { x: 72, y: 34, label: 'Pec. Minor', color: '#e5e7eb' },
+      { x: 32, y: 44, label: 'AA', color: '#f87171' },
     ],
   },
 };

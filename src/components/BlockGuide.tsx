@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { REGIONAL_BLOCKS, type RegionalBlock } from '../data/clinicalData';
 import { BlockVisuals } from './BlockVisuals';
 
-type RegionFilter = 'All' | 'Upper Extremity' | 'Lower Extremity';
+type RegionFilter = 'All' | 'Upper Extremity' | 'Lower Extremity' | 'Truncal';
 
 export function BlockGuide() {
   const [filter, setFilter] = useState<RegionFilter>('All');
@@ -17,18 +17,24 @@ export function BlockGuide() {
     visibleBlocks.find((b) => b.id === selectedBlockId) ?? visibleBlocks[0];
 
   return (
-    <section className="panel" aria-label="Panduan 5 Blok Regional Utama">
+    <section className="panel" aria-label="Panduan 10 Blok Regional Utama">
       <div className="panel-head-row">
         <h1 className="page-title">Atlas Blok USG</h1>
         <div className="filter-row" role="group" aria-label="Filter regio">
-          {(['All', 'Upper Extremity', 'Lower Extremity'] as const).map((region) => (
+          {(['All', 'Upper Extremity', 'Lower Extremity', 'Truncal'] as const).map((region) => (
             <button
               key={region}
               type="button"
               onClick={() => setFilter(region)}
               className={`filter-btn ${filter === region ? 'is-active' : ''}`}
             >
-              {region === 'All' ? 'Semua' : region === 'Upper Extremity' ? 'Upper' : 'Lower'}
+              {region === 'All'
+                ? 'Semua'
+                : region === 'Upper Extremity'
+                  ? 'Upper'
+                  : region === 'Lower Extremity'
+                    ? 'Lower'
+                    : 'Truncal'}
             </button>
           ))}
         </div>
