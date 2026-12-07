@@ -497,6 +497,21 @@ body {
   display: inline-block;
 }
 
+.abbr-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  padding: 8px 10px;
+  background: #0b0c0e;
+  border-top: 1px solid #23272e;
+  font-size: 11px;
+  color: #d1d5db;
+}
+
+.abbr-item strong {
+  color: #facc15;
+}
+
 .layer-btn.is-active {
   background: #374151;
   color: #ffffff;
