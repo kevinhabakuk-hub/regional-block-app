@@ -81,8 +81,6 @@ export function BlockGuide() {
             ))}
           </ul>
         </div>
-
-        <p className="citation-text">Sumber: {selectedBlock.citation}</p>
       </article>
     </section>
   );

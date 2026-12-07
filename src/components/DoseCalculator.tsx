@@ -124,7 +124,6 @@ export function DoseCalculator({ weightKg, onWeightChange }: DoseCalculatorProps
 
       <div className="clinical-note">
         <p className="note-text">{DOSE_CAVEAT}</p>
-        <p className="citation-text">Sumber: {selectedAgent.citation}</p>
       </div>
     </section>
   );

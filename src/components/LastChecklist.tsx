@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
 import {
-  LAST_CITATION,
   LAST_PROTOCOL_STEPS,
   LAST_RECOGNITION_SIGNS,
 } from '../data/clinicalData';
@@ -115,10 +114,6 @@ export function LastChecklist({ weightKg, onGoToDose }: LastChecklistProps) {
           );
         })}
       </div>
-
-      <p className="citation-text" style={{ marginTop: '14px' }}>
-        Sumber: {LAST_CITATION}
-      </p>
     </section>
   );
 }
