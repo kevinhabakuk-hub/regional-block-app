@@ -170,3 +170,58 @@ export const REGIONAL_BLOCKS: RegionalBlock[] = [
     citation: "Hadzic's Textbook of Regional Anesthesia, 2nd Ed, Ch. 33G, pp. 628–635",
   },
 ];
+
+export interface LastStep {
+  id: string;
+  phase: string;
+  action: string;
+  detail: string;
+}
+
+export const LAST_RECOGNITION_SIGNS: string[] = [
+  'CNS awal: circumoral numbness, tongue paresthesia, tinnitus, dizziness, blurred vision, agitation',
+  'CNS lanjut: muscle twitching, tonic-clonic seizures, coma, respiratory arrest',
+  'Cardiovascular: arrhythmias, conduction block, hypotension, refractory cardiac arrest (atypical LAST can present without seizures)',
+];
+
+/**
+ * Clinical reference data for LAST Emergency Management.
+ * Sources:
+ * - Morgan & Mikhail's Clinical Anesthesiology, 6th Ed, Ch. 16, pp. 269–270
+ * - Hadzic's Textbook of Regional Anesthesia, 2nd Ed, Ch. 65, pp. 1111–1112
+ */
+export const LAST_PROTOCOL_STEPS: LastStep[] = [
+  {
+    id: 'stop-call',
+    phase: '1. Segera',
+    action: 'Hentikan injeksi LA & panggil bantuan (LAST Kit / Code Blue)',
+    detail: 'Pastikan akses IV paten (atau IO bila IV gagal) dan siapkan 20% lipid emulsion.',
+  },
+  {
+    id: 'airway',
+    phase: '2. Airway & O2',
+    action: 'Berikan O2 100%, amankan jalan napas & cegah asidosis',
+    detail: 'Ventilasi adekuat mencegah hiperkapnia dan asidosis yang memperburuk toksisitas LA.',
+  },
+  {
+    id: 'seizure',
+    phase: '3. Kontrol Kejang',
+    action: 'Berikan Benzodiazepine IV sebagai lini pertama',
+    detail: 'Hindari propofol bila ada ketidakstabilan kardiovaskular; propofol BUKAN pengganti lipid emulsion.',
+  },
+  {
+    id: 'lipid-bolus',
+    phase: '4. Lipid Rescue (LRT)',
+    action: 'Bolus 20% Lipid Emulsion 1.5 mL/kg IV segera',
+    detail: 'Lanjutkan infus pemeliharaan & ulangi bolus sesuai protokol ASRA LAST Checklist pada kit.',
+  },
+  {
+    id: 'acls',
+    phase: '5. Resusitasi / ACLS',
+    action: 'Lakukan CPR berkualitas tinggi bila terjadi henti jantung',
+    detail: 'Ingat: henti jantung akibat bupivacaine sering refrakter terhadap vasopressor standar; lanjutkan LRT & pertimbangkan CPB bila tersedia.',
+  },
+];
+
+export const LAST_CITATION =
+  "Morgan & Mikhail's Clinical Anesthesiology, 6th Ed, Ch. 16, pp. 269–270; Hadzic's Textbook of Regional Anesthesia, 2nd Ed, Ch. 65, pp. 1111–1112";

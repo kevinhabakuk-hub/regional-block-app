@@ -7,6 +7,6 @@ Progress tracker konsep *Tech Lead & Vibe Coding* yang sudah dipraktikkan langsu
 - [x] **Tahap 2 — Scaffold & Git Safety Net** (`git init`, mengenal `package.json`, `src/`, `.gitignore`, `.env`, commit pertama)
 - [x] **Tahap 3A — Vertical Slice 1: Kalkulator Dosis Maksimal LA** (+ audit data dari buku teks `bukuanes`)
 - [x] **Tahap 3B — Vertical Slice 2: 5 Blok Regional Quick-Reference**
-- [ ] **Tahap 3C — Vertical Slice 3: LAST Emergency Checklist + Sinkron BB**
+- [x] **Tahap 3C — Vertical Slice 3: LAST Emergency Checklist + Sinkron BB**
 - [ ] **Tahap 3D — Anti-Panic Debugging** (membaca error terminal / browser DevTools Console & Network)
 - [ ] **Tahap 4 — Pre-Flight Security Audit & Deploy Production** (`tsc --noEmit`, `npm run build`, cek HP, deploy Netlify)

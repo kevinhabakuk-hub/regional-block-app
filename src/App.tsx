@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { BlockGuide } from './components/BlockGuide';
 import { DoseCalculator } from './components/DoseCalculator';
+import { LastChecklist } from './components/LastChecklist';
 
 type TabId = 'dose' | 'blocks' | 'last';
 
@@ -48,12 +49,7 @@ export function App() {
         )}
         {activeTab === 'blocks' && <BlockGuide />}
         {activeTab === 'last' && (
-          <section className="panel">
-            <h1 className="page-title">Checklist Darurat LAST</h1>
-            <p className="page-subtitle">
-              Tahap 3C: Protokol LAST dan kalkulator Intralipid 20% berbasis BB ({weightKg ?? '—'} kg) akan dibangun pada siklus berikutnya.
-            </p>
-          </section>
+          <LastChecklist weightKg={weightKg} onGoToDose={() => setActiveTab('dose')} />
         )}
       </main>
 
