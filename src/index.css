@@ -1,13 +1,13 @@
 :root {
-  --bg: #f4f4f2;
+  --bg: #fafafa;
   --surface: #ffffff;
-  --surface-muted: #ecece9;
-  --ink: #111315;
-  --muted: #646970;
-  --hairline: rgba(17, 19, 21, 0.08);
-  --accent: #0d6e6e;
-  --accent-soft: #e4f2f1;
-  --danger: #b91c1c;
+  --surface-muted: #f4f4f5;
+  --ink: #09090b;
+  --muted: #71717a;
+  --hairline: rgba(9, 9, 11, 0.08);
+  --accent: #09090b;
+  --accent-soft: #f4f4f5;
+  --danger: #dc2626;
   --danger-soft: #fef2f2;
   --sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
   --mono: 'JetBrains Mono', ui-monospace, Menlo, monospace;
