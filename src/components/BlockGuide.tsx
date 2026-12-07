@@ -18,36 +18,35 @@ export function BlockGuide() {
 
   return (
     <section className="panel" aria-label="Panduan 5 Blok Regional Utama">
-      <h1 className="page-title">5 Blok Regional Utama (USG)</h1>
-      <p className="page-subtitle">Pilih blok untuk melihat posisi, landmark USG, volume, dan red flags.</p>
-
-      <div className="filter-row" role="group" aria-label="Filter regio">
-        {(['All', 'Upper Extremity', 'Lower Extremity'] as const).map((region) => (
-          <button
-            key={region}
-            type="button"
-            onClick={() => setFilter(region)}
-            className={`filter-btn ${filter === region ? 'is-active' : ''}`}
-          >
-            {region === 'All' ? 'Semua (5)' : region}
-          </button>
-        ))}
+      <div className="panel-head-row">
+        <h1 className="page-title">Atlas Blok USG</h1>
+        <div className="filter-row" role="group" aria-label="Filter regio">
+          {(['All', 'Upper Extremity', 'Lower Extremity'] as const).map((region) => (
+            <button
+              key={region}
+              type="button"
+              onClick={() => setFilter(region)}
+              className={`filter-btn ${filter === region ? 'is-active' : ''}`}
+            >
+              {region === 'All' ? 'Semua' : region === 'Upper Extremity' ? 'Upper' : 'Lower'}
+            </button>
+          ))}
+        </div>
       </div>
 
-      <div className="block-list">
+      <div className="block-strip" role="tablist" aria-label="Pilih blok regional">
         {visibleBlocks.map((block) => {
           const active = block.id === selectedBlock.id;
           return (
             <button
               key={block.id}
               type="button"
+              role="tab"
+              aria-selected={active}
               onClick={() => setSelectedBlockId(block.id)}
-              className={`block-item ${active ? 'is-active' : ''}`}
+              className={`block-pill ${active ? 'is-active' : ''}`}
             >
-              <span className="block-item-name">{block.name}</span>
-              <span className="block-item-meta mono-num">
-                {block.region} · {block.typicalVolume}
-              </span>
+              {block.name.replace(' Brachial Plexus', '').replace(' Block', '')}
             </button>
           );
         })}
@@ -55,8 +54,11 @@ export function BlockGuide() {
 
       <article className="detail-box" aria-live="polite">
         <header className="detail-header">
-          <h2 className="detail-title">{selectedBlock.name}</h2>
-          <span className="detail-vol mono-num">Vol: {selectedBlock.typicalVolume}</span>
+          <div>
+            <span className="detail-region">{selectedBlock.region}</span>
+            <h2 className="detail-title">{selectedBlock.name}</h2>
+          </div>
+          <span className="detail-vol mono-num">{selectedBlock.typicalVolume}</span>
         </header>
 
         <BlockVisuals blockId={selectedBlock.id} />

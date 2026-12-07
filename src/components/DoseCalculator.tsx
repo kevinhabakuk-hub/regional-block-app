@@ -42,19 +42,36 @@ export function DoseCalculator({ weightKg, onWeightChange }: DoseCalculatorProps
         <label htmlFor="patient-weight" className="field-label">
           Berat Badan Pasien (kg)
         </label>
-        <input
-          id="patient-weight"
-          type="number"
-          inputMode="decimal"
-          min={1}
-          max={300}
-          step="0.5"
-          placeholder="Contoh: 65"
-          value={weightKg ?? ''}
-          onChange={(e) => handleWeightInput(e.target.value)}
-          className="text-input mono-num"
-        />
-        <span className="field-hint">Tersimpan lokal di browser & tersinkron ke tab LAST.</span>
+        <div className="weight-stepper">
+          <button
+            type="button"
+            className="step-btn"
+            aria-label="Kurangi 5 kg"
+            onClick={() => onWeightChange(Math.max(1, (weightKg ?? 60) - 5))}
+          >
+            −5
+          </button>
+          <input
+            id="patient-weight"
+            type="number"
+            inputMode="decimal"
+            min={1}
+            max={300}
+            step="0.5"
+            placeholder="60"
+            value={weightKg ?? ''}
+            onChange={(e) => handleWeightInput(e.target.value)}
+            className="text-input mono-num"
+          />
+          <button
+            type="button"
+            className="step-btn"
+            aria-label="Tambah 5 kg"
+            onClick={() => onWeightChange(Math.min(300, (weightKg ?? 60) + 5))}
+          >
+            +5
+          </button>
+        </div>
       </div>
 
       <div className="field-group">
